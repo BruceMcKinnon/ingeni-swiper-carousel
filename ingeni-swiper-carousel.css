@@ -135,6 +135,23 @@
   align-items: center;
 }
 
+.ingeni_swiper_gallery_lightbox #galleryLightboxTitle {
+	position: absolute;
+	height: 0;
+}
+.ingeni_swiper_gallery_lightbox #galleryLightboxTitle:after {
+	content: var(--after-content);
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	color: white;
+	padding: 15px;
+	font-weight: bold;
+	background-color: rgba(0,0,0,0.5);
+	text-align: center;
+}
+
 .ingeni_swiper_gallery_lightbox img {
   max-width: 90%;
   max-height: 90%;

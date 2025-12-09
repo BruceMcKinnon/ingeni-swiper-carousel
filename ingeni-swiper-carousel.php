@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Ingeni Swiper Carousel
-Version: 2025.05
+Version: 2025.06
 
 Plugin URI: https://ingeni.net
 Author: Bruce McKinnon - ingeni.net
@@ -34,7 +34,13 @@ v2025.03 - Added the meta_key, meta_value and meta_compare fields.
 
 v2025.04 - Added 'zoom' parameter
 v2025.05 - Added lightbox support
+v2025.06 - Added lightbox_caption option. Pulls either the ALT or TITLE tags
+		 - Updated to PluginUpdateChecker v5.6
 */
+
+
+// Include support for PluginUpdateChecker
+use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 if (!function_exists("ingeni_swiper_log")) {
 	function ingeni_swiper_log($msg) {
@@ -108,6 +114,7 @@ function do_ingeni_swiper( $args ) {
 		'pause_on_hover' => 1,
 		'image_size' => 'full',
 		'lightbox' => 0,
+		'lightbox_caption' => 1,
 		'transition_speed' => 1000,
 		'zoom' => 0,
 	), $args );
@@ -709,7 +716,13 @@ ingeni_swiper_log('template_file exists!');
 
 	$lightbox_html = '';
 	if ( $params['lightbox'] > 0 ) {
-		$lightbox_html = '<div id="galleryLightbox" class="ingeni_swiper_gallery_lightbox"><img id="galleryLightboxImg" src="" alt=""></div>';
+
+		$caption_html = '';
+		if ( $params['lightbox_caption'] > 0 ) {
+			$caption_html = '<div id="galleryLightboxTitle"></div>';
+		}
+
+		$lightbox_html = '<div id="galleryLightbox" class="ingeni_swiper_gallery_lightbox"><img id="galleryLightboxImg" src="" alt="">' . $caption_html . '</div>';
 	}
 
 	return '<div class="'.$params['wrapper_class'].'" '.$wrapper_id.'><div class="ingeni_swiper_inner"><div class="swiper '.$params['slider_class'].'">'.$sync1.$sync2.$arrows_html.$dots_html.'</div></div></div>'.$debug.$js.$lightbox_html;
@@ -744,18 +757,29 @@ add_action( 'wp_enqueue_scripts', 'ingeni_load_swiper' );
 
 
 function ingeni_update_swiper() {
+	/*
 	require 'plugin-update-checker/plugin-update-checker.php';
 	$myUpdateChecker = Puc_v4_Factory::buildUpdateChecker(
 		'https://github.com/BruceMcKinnon/Ingeni-swiper-carousel',
 		__FILE__,
 		'Ingeni-swiper-carousel'
 	);
+	*/
+
+	require 'plugin-update-checker/plugin-update-checker.php';
 	
+ 	$myUpdateChecker = PucFactory::buildUpdateChecker(
+		'https://github.com/BruceMcKinnon/Ingeni-swiper-carousel',
+		__FILE__,
+		'Ingeni-swiper-carousel'
+	);
+
+
 	//Optional: If you're using a private repository, specify the access token like this:
 	//$myUpdateChecker->setAuthentication('your-token-here');
 	
 	//Optional: Set the branch that contains the stable release.
-	//$myUpdateChecker->setBranch('stable-branch-name');
+	$myUpdateChecker->setBranch('main');
 
 }
 add_action( 'init', 'ingeni_update_swiper' );

@@ -4,7 +4,7 @@ Contributors: Bruce McKinnon
 Tags: carousel, swiper
 Requires at least: 6.0
 Tested up to: 6.7
-Stable tag: 2025.05
+Stable tag: 2025.06
 
 A SwiperJS-based carousel, that provides support for synchronised thumbnails with content sourced from a folder relative to the home URL.
 
@@ -161,7 +161,7 @@ Carousel of Woocommerce Products, with responsive breakpoints and custom templat
 
 Carousel of media library images of category 'gallery' with a Lightbox:
 
-[ingeni-swiper show_thumbs=0 shuffle=0 post_type="attachment" template="gallery-preview.php" show_arrows=1 show_dots=0 slides_to_show=1 loop=1 slides_to_scroll=1 speed=60000 responsive_breakpoints="768,992" responsive_slides_to_show="3,5" slider_class="home_gallery_carousel" autoplay=1 category="gallery" lightbox=1 template_function_call="do_gallery_preview"]
+[ingeni-swiper show_thumbs=0 shuffle=0 post_type="attachment" template="gallery-preview.php" show_arrows=1 show_dots=0 slides_to_show=1 loop=1 slides_to_scroll=1 speed=60000 responsive_breakpoints="768,992" responsive_slides_to_show="3,5" slider_class="home_gallery_carousel" autoplay=1 category="gallery" lightbox=1 lightbox_caption=1 template_function_call="do_gallery_preview"]
 
 
 
@@ -175,6 +175,7 @@ v2025.02 - Fixed syntax for responsive breakpoints and arrow navigation.
 v2025.03 - Added the meta_key, meta_value and meta_compare fields.
 v2025.04 - Added 'zoom' parameter
 v2025.05 - Added lightbox support
+V2025.06 - Added lightbox_caption option - pulls either the ALT tag or the TITLE of the image.
 
 
 
